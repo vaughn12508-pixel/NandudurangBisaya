@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question for You ❤️</title>
+    <meta property="og:title" content="Open this... I have a question!">
+    <meta property="og:description" content="Click to see what's inside!">
+    <meta property="og:image" content="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExcXc0a3g1MHRtZWxuNGt0NjJvbm8yc211dTdveDJoMTlvZ2w2MDB6NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/c5btquHAsI3927BM0B/giphy.gif">
+
+    <style>
+        /* ANIMATED COLORFUL BACKGROUND */
+        body {
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        .img-container {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .img-container img {
+            max-height: 100%;
+            max-width: 100%;
+            border-radius: 15px;
+            object-fit: contain;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .buttons-area {
+            position: relative;
+            height: 200px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            z-index: 100;
+        }
+
+        #noBtn {
+            background-color: #555;
+            color: white;
+            z-index: 50;
+            position: relative; 
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 24px;
+            color: #ff4d6d;
+            display: none;
+            font-weight: bold;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="img-container">
+        <img id="valImg" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExcXc0a3g1MHRtZWxuNGt0NjJvbm8yc211dTdveDJoMTlvZ2w2MDB6NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/c5btquHAsI3927BM0B/giphy.gif" alt="Cute Valentine GIF">
+    </div>
+
+    <h1 id="questionText">Mecaila will you be my Valentine?</h1>
+
+    <div class="buttons-area" id="btnArea">
+        <button id="yesBtn" onclick="sayYes()">Yes</button>
+        <button id="noBtn" onmouseover="moveShrinkGrow()" onclick="moveShrinkGrow()" ontouchstart="moveShrinkGrow()">No</button>
+    </div>
+
+    <div id="message">Yeheyy! I knew you’d say yes😏</div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const valImg = document.getElementById("valImg");
+    const questionText = document.getElementById("questionText");
+    const btnArea = document.getElementById("btnArea");
+
+    let noScale = 1;
+    let yesScale = 1;
+    let isFirstMove = true;
+
+    function moveShrinkGrow() {
+        if (isFirstMove) {
+            noBtn.style.position = "absolute";
+            isFirstMove = false;
+        }
+
+        noScale = Math.max(0.3, noScale - 0.08); 
+        yesScale = Math.min(3.5, yesScale + 0.18); 
+
+        const randomX = Math.floor(Math.random() * 80);
+        const randomY = Math.floor(Math.random() * 80);
+
+        const randomHue = Math.floor(Math.random() * 360);
+        noBtn.style.backgroundColor = `hsl(${randomHue}, 70%, 50%)`;
+
+        noBtn.style.left = randomX + "%";
+        noBtn.style.top = randomY + "%";
+        noBtn.style.transform = `scale(${noScale})`;
+
+        yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    function sayYes() {
+        btnArea.style.display = "none";
+        questionText.style.display = "none";
+        valImg.src = "https://media1.tenor.com/m/mtiOW6O-k8YAAAAd/shrek-shrek-rizz.gif"; 
+        document.getElementById("message").style.display = "block";
+        launchConfetti();
+    }
+
+    function launchConfetti() {
+        const colors = ["#ff4d6d", "#ffb347", "#ff6f91", "#ffd700", "#00d4ff", "#ffffff"];
+        for (let i = 0; i < 150; i++) {
+            const c = document.createElement("div");
+            c.className = "confetti";
+            c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            c.style.left = Math.random() * window.innerWidth + "px";
+            c.style.top = Math.random() * window.innerHeight + "px";
+            document.body.appendChild(c);
+
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 600 + 200;
+
+            c.animate([
+                { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+                { transform: `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px) rotate(720deg)`, opacity: 0 }
+            ], { duration: 2500, easing: 'ease-out' });
+
+            setTimeout(() => c.remove(), 2500);
+        }
+    }
+</script>
+
+</body>
+</html>
